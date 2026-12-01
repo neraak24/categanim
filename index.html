@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -380,7 +379,7 @@
 
   const params = new URLSearchParams(location.search);
   const TOKEN  = params.get('t');
-  const EXIGIR_HUB = false;                    // false = SEM bloqueio do hub: abre direto, sem token, e não grava nada (bom para editar)
+  const EXIGIR_HUB = true;                     // false = SEM bloqueio do hub: abre direto, sem token, e não grava nada (bom para editar)
                                                // true  = só abre por link do hub (valida o token e grava os resultados)
   const DEMO   = !EXIGIR_HUB || params.get('demo') === '1';   // modo livre/ensaio: não valida nem grava nada
 
@@ -651,6 +650,8 @@
   function registrarRodada(completa) {
     const agora = Date.now();
     const dados = {
+      tipo: 'sequencia',                               // o hub mostra como fileira de números
+      ordem_final: slots.map(n => n || '–'),           // números das cartas na ordem das posições: 4 do grupo 1 e 4 do grupo 2 ('–' = vazio)
       rodada,
       completa,
       grupo1: slots.slice(0, 4),   // número da carta em cada posição (null = vazio)
@@ -671,6 +672,8 @@
       token: TOKEN,
       etapa: 'Tutorial',
       dados_cubo: {
+        tipo: 'sequencia',
+        ordem_final: slots.map(n => n || '–'),
         tutorial: true,
         grupo1: slots.slice(0, 4),
         grupo2: slots.slice(4, 8),
